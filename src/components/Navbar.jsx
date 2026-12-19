@@ -1,29 +1,24 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { CURSOR_OPTIONS } from './CustomCursor';
+import { CURSOR_OPTIONS, useCursorType } from './CustomCursor';
+
+// Play/pause the background lofi track. The 'play'/'pause' listeners below keep the
+// button state in sync, so this needs nothing from React and can't go stale.
+function toggleSound() {
+  const audio = document.getElementById('bg-lofi-audio');
+  if (!audio) return;
+
+  if (audio.paused) {
+    audio.volume = 0.35;
+    audio.play().catch((err) => console.warn('Audio play error:', err));
+  } else {
+    audio.pause();
+  }
+}
 
 export default function Navbar({ currentPath, onNavigate, soundEnabled, setSoundEnabled }) {
-  const [cursorType, setCursorType] = useState('pikachu');
+  const [cursorType, setCursorType] = useCursorType();
   const [showCursorMenu, setShowCursorMenu] = useState(false);
   const menuRef = useRef(null);
-
-  const toggleSound = () => {
-    const audio = document.getElementById('bg-lofi-audio');
-    if (!audio) return;
-
-    if (audio.paused) {
-      audio.volume = 0.35;
-      audio.play()
-        .then(() => {
-          setSoundEnabled(true);
-        })
-        .catch((err) => {
-          console.warn('Audio play error:', err);
-        });
-    } else {
-      audio.pause();
-      setSoundEnabled(false);
-    }
-  };
 
   useEffect(() => {
     const audio = document.getElementById('bg-lofi-audio');
@@ -40,18 +35,6 @@ export default function Navbar({ currentPath, onNavigate, soundEnabled, setSound
       audio.removeEventListener('pause', onPause);
     };
   }, [setSoundEnabled]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('cursor-type');
-    setCursorType(saved || 'pikachu');
-
-    const handleCursorChange = () => {
-      setCursorType(localStorage.getItem('cursor-type') || 'pikachu');
-    };
-
-    window.addEventListener('cursor-change', handleCursorChange);
-    return () => window.removeEventListener('cursor-change', handleCursorChange);
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -200,9 +183,7 @@ export default function Navbar({ currentPath, onNavigate, soundEnabled, setSound
                   key={c.id}
                   type="button"
                   onClick={() => {
-                    localStorage.setItem('cursor-type', c.id);
                     setCursorType(c.id);
-                    window.dispatchEvent(new Event('cursor-change'));
                     setShowCursorMenu(false);
                   }}
                   style={{

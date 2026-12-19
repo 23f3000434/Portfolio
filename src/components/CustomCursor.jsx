@@ -9,120 +9,128 @@ export const CURSOR_OPTIONS = [
   { id: 'none', name: 'None', moveSrc: null, stopSrc: null },
 ];
 
-export default function CustomCursor() {
-  const containerRef = useRef(null);
-  const mousePos = useRef({ x: -100, y: -100 });
-  const followerPos = useRef({ x: -100, y: -100 });
-  const currentAngle = useRef(0);
-  const [angle, setAngle] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [isMoving, setIsMoving] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [cursorType, setCursorType] = useState('pikachu');
+const STORAGE_KEY = 'cursor-type';
+const CHANGE_EVENT = 'cursor-change';
+const DEFAULT_CURSOR = 'pikachu';
+const FOLLOW_SPEED = 0.14;
+const MAX_TILT_DEG = 45;
 
-  // Load cursor type from localStorage, defaulting to 'pikachu'
+const readCursorType = () => {
+  try {
+    return localStorage.getItem(STORAGE_KEY) || DEFAULT_CURSOR;
+  } catch {
+    return DEFAULT_CURSOR;
+  }
+};
+
+/** The chosen cursor character, persisted in localStorage and kept in sync across components. */
+export function useCursorType() {
+  const [cursorType, setCursorTypeState] = useState(readCursorType);
+
   useEffect(() => {
-    const saved = localStorage.getItem('cursor-type');
-    setCursorType(saved || 'pikachu');
-
-    const handleCursorChange = () => {
-      const updated = localStorage.getItem('cursor-type');
-      setCursorType(updated || 'pikachu');
-    };
-
-    window.addEventListener('cursor-change', handleCursorChange);
-    return () => window.removeEventListener('cursor-change', handleCursorChange);
+    const sync = () => setCursorTypeState(readCursorType());
+    window.addEventListener(CHANGE_EVENT, sync);
+    return () => window.removeEventListener(CHANGE_EVENT, sync);
   }, []);
 
-  useEffect(() => {
-    // Disable on touch devices
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+  const setCursorType = (id) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, id);
+    } catch {
+      // storage unavailable (private mode): still update this session
+    }
+    setCursorTypeState(id);
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  };
 
+  return [cursorType, setCursorType];
+}
+
+export default function CustomCursor() {
+  const [cursorType] = useCursorType();
+  const selected = CURSOR_OPTIONS.find((c) => c.id === cursorType) || CURSOR_OPTIONS[0];
+  const enabled = Boolean(selected.moveSrc);
+
+  const containerRef = useRef(null);
+  const imgRef = useRef(null);
+  // Only these two change React output (which GIF, and opacity), so they are the only state.
+  // Position and rotation are written straight to the DOM each frame.
+  const [isMoving, setIsMoving] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    if (!enabled || window.matchMedia('(pointer: coarse)').matches) return;
+
+    const mouse = { x: -100, y: -100 };
+    const follower = { x: -100, y: -100 };
+    let angle = 0;
+    let flipped = false;
+    let moving = false;
+    let visible = false;
     let hasMoved = false;
+    let frame;
+
+    const show = (next) => {
+      if (visible !== next) {
+        visible = next;
+        setIsVisible(next);
+      }
+    };
 
     const handleMouseMove = (e) => {
-      mousePos.current.x = e.clientX;
-      mousePos.current.y = e.clientY;
-
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
       if (!hasMoved) {
         hasMoved = true;
-        followerPos.current.x = e.clientX;
-        followerPos.current.y = e.clientY;
+        follower.x = e.clientX;
+        follower.y = e.clientY;
+      }
+      show(true);
+    };
+    const handleMouseLeave = () => show(false);
+
+    const update = () => {
+      const dx = mouse.x - follower.x;
+      const dy = mouse.y - follower.y;
+      follower.x += FOLLOW_SPEED * dx;
+      follower.y += FOLLOW_SPEED * dy;
+
+      const nowMoving = Math.hypot(dx, dy) > 0.5;
+      if (nowMoving) {
+        if (Math.abs(dx) > 0.5) flipped = dx < 0;
+        // Angle of travel relative to the way the sprite faces: when moving left the sprite is
+        // mirrored, so measure against -x and negate, giving a smooth tilt instead of ±180°.
+        const deg = (180 / Math.PI) * Math.atan2(dy, Math.abs(dx));
+        const target = Math.max(-MAX_TILT_DEG, Math.min(MAX_TILT_DEG, flipped ? -deg : deg));
+        angle += (target - angle) * 0.2;
+      }
+      if (nowMoving !== moving) {
+        moving = nowMoving;
+        setIsMoving(nowMoving);
       }
 
-      if (!isVisible) setIsVisible(true);
-    };
+      if (containerRef.current) {
+        containerRef.current.style.transform = `translate3d(${follower.x}px, ${follower.y}px, 0)`;
+      }
+      if (imgRef.current) {
+        imgRef.current.style.transform = `rotate(${angle.toFixed(1)}deg)${flipped ? ' scaleX(-1)' : ''}`;
+      }
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
-
-    const handleMouseEnter = () => {
-      setIsVisible(true);
+      frame = requestAnimationFrame(update);
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
-
-    let animFrame;
-    const update = () => {
-      const dx = mousePos.current.x - followerPos.current.x;
-      const dy = mousePos.current.y - followerPos.current.y;
-
-      // Spring follow speed (0.14 matches the original site)
-      followerPos.current.x += 0.14 * dx;
-      followerPos.current.y += 0.14 * dy;
-
-      if (containerRef.current) {
-        containerRef.current.style.transform = `translate3d(${followerPos.current.x}px, ${followerPos.current.y}px, 0)`;
-      }
-
-      const dist = Math.hypot(dx, dy);
-
-      if (dist > 0.5) {
-        setIsMoving(true);
-
-        if (Math.abs(dx) > 0.5) {
-          setIsFlipped(dx < 0);
-        }
-
-        const deg = (180 / Math.PI) * Math.atan2(dy, dx);
-        let targetAngle = deg;
-        if (dx < 0) {
-          targetAngle = -deg;
-        }
-
-        if (targetAngle > 45) targetAngle = 45;
-        if (targetAngle < -45) targetAngle = -45;
-
-        currentAngle.current += (targetAngle - currentAngle.current) * 0.2;
-        setAngle(currentAngle.current);
-      } else {
-        setIsMoving(false);
-      }
-
-      animFrame = requestAnimationFrame(update);
-    };
-
-    animFrame = requestAnimationFrame(update);
+    document.documentElement.addEventListener('mouseleave', handleMouseLeave);
+    frame = requestAnimationFrame(update);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
-      cancelAnimationFrame(animFrame);
+      document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
+      cancelAnimationFrame(frame);
     };
-  }, [isVisible]);
+  }, [enabled]);
 
-  if (!cursorType || cursorType === 'none') {
-    return null;
-  }
-
-  const selectedCursor = CURSOR_OPTIONS.find((c) => c.id === cursorType) || CURSOR_OPTIONS[0];
-  const activeSrc = isMoving ? selectedCursor.moveSrc : selectedCursor.stopSrc;
-
-  if (!activeSrc) return null;
+  if (!enabled) return null;
 
   return (
     <div
@@ -145,13 +153,13 @@ export default function CustomCursor() {
       }}
     >
       <img
-        src={activeSrc}
-        alt="cursor"
+        ref={imgRef}
+        src={isMoving ? selected.moveSrc : selected.stopSrc}
+        alt=""
         style={{
           width: '100%',
           height: '100%',
           objectFit: 'contain',
-          transform: `rotate(${angle.toFixed(1)}deg) ${isFlipped ? 'scaleX(-1)' : ''}`,
           filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12))',
           display: 'block',
         }}

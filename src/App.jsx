@@ -13,7 +13,9 @@ import HobbiesPage from './pages/HobbiesPage';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname || '/');
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  // Starts false: browsers usually block autoplay until a gesture, and the
+  // audio element's 'play' event (wired up in Navbar) flips this on when it really plays.
+  const [soundEnabled, setSoundEnabled] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -107,7 +109,7 @@ export default function App() {
         id="bg-lofi-audio"
         src="/audio/ninja-hattori-lofi.mp3"
         loop
-        preload="auto"
+        preload="none"
       />
 
       {/* Main Page Layout */}

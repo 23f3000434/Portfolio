@@ -1,6 +1,11 @@
 import React from 'react';
+import { siteData } from '../data/siteData';
 
-export default function Footer({ onNavigate }) {
+const FEATURED_LINK = { label: 'safewaves ↗', url: 'https://safewaves.vercel.app' };
+
+const isExternal = (url) => url.startsWith('http');
+
+export default function Footer() {
   return (
     <footer style={{ marginTop: '3.5rem', position: 'relative', zIndex: 10 }}>
       {/* Centered Anime Duel GIF - clearly visible and placed cleanly above the footer border */}
@@ -25,7 +30,7 @@ export default function Footer({ onNavigate }) {
         >
           <img
             src="/images/footer-duel.gif"
-            alt="Anime duel animation"
+            alt=""
             aria-hidden="true"
             loading="lazy"
             style={{
@@ -55,55 +60,32 @@ export default function Footer({ onNavigate }) {
         }}
       >
         <nav style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '1.25rem' }}>
-          <a
-            href="https://github.com/23f3000434"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-butterfly-perch="footer-github"
-            style={{ color: '#71717a', transition: 'color 150ms' }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#09090b')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#71717a')}
-          >
-            github
-          </a>
+          {siteData.author.socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.url}
+              aria-label={social.aria}
+              data-butterfly-perch={`footer-${social.label}`}
+              className="footer-link"
+              {...(isExternal(social.url) && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              {social.label}
+            </a>
+          ))}
 
           <a
-            href="https://linkedin.com/in/ashitoshjagtap"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-butterfly-perch="footer-linkedin"
-            style={{ color: '#71717a', transition: 'color 150ms' }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#1d4ed8')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#71717a')}
-          >
-            linkedin
-          </a>
-
-          <a
-            href="mailto:ashitoshjprogram@gmail.com"
-            data-butterfly-perch="footer-email"
-            style={{ color: '#71717a', transition: 'color 150ms' }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#09090b')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#71717a')}
-          >
-            email
-          </a>
-
-          <a
-            href="https://safewaves.vercel.app"
+            href={FEATURED_LINK.url}
             target="_blank"
             rel="noopener noreferrer"
             data-butterfly-perch="footer-safewaves"
-            style={{ color: '#059669', fontWeight: 500, transition: 'color 150ms' }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#047857')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#059669')}
+            className="footer-link footer-link--featured"
           >
-            safewaves ↗
+            {FEATURED_LINK.label}
           </a>
         </nav>
 
         <div style={{ color: '#a1a1aa', fontSize: '0.75rem' }}>
-          ashitosh jagtap · iit madras '27
+          {siteData.author.name.toLowerCase()} · iit madras '27
         </div>
       </div>
     </footer>

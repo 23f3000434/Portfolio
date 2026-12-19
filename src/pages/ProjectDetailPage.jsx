@@ -1,6 +1,7 @@
 import React from 'react';
 import TiltedProjectScreen from '../components/TiltedProjectScreen';
-import { siteData } from '../data/siteData';
+import Footer from '../components/Footer';
+import { siteData, getProjectHost } from '../data/siteData';
 
 export default function ProjectDetailPage({ slug, onNavigate }) {
   const project = siteData.projects.find((p) => p.slug === slug);
@@ -23,21 +24,6 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
   const currentIndex = siteData.projects.findIndex((p) => p.slug === slug);
   const prevProj = currentIndex > 0 ? siteData.projects[currentIndex - 1] : null;
   const nextProj = currentIndex < siteData.projects.length - 1 ? siteData.projects[currentIndex + 1] : null;
-
-  const getBadgeClass = (badge) => {
-    switch (badge?.toLowerCase()) {
-      case 'live in prod':
-        return 'badge-done';
-      case 'award winner':
-        return 'badge-done';
-      case 'client prod':
-        return 'badge-done';
-      case 'done':
-        return 'badge-done';
-      default:
-        return 'badge-done';
-    }
-  };
 
   return (
     <main style={{ maxWidth: '40rem', marginTop: '1rem', position: 'relative', zIndex: 10 }}>
@@ -75,7 +61,7 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
           {project.title}
         </h1>
         {project.badge && (
-          <span className={`badge ${getBadgeClass(project.badge)}`}>
+          <span className="badge badge-done">
             {project.badge}
           </span>
         )}
@@ -98,7 +84,7 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
             imageSrc={project.previewImage}
             alt={`${project.title} live interface preview`}
             title={project.title}
-            url={project.slug === 'safewaves' ? 'safewaves.vercel.app' : `${project.slug}.ashitosh.dev`}
+            url={getProjectHost(project)}
             badge={project.badge}
             initialTilt={{ x: 5, y: -7 }}
           />
@@ -213,6 +199,8 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
           </button>
         )}
       </nav>
+
+      <Footer onNavigate={onNavigate} />
     </main>
   );
 }

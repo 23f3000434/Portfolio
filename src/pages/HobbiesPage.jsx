@@ -154,7 +154,7 @@ export default function HobbiesPage({ onNavigate }) {
                 webkit-playsinline="true"
                 muted
                 loop
-                preload="auto"
+                preload="metadata"
                 style={{
                   width: '100%',
                   height: '100%',

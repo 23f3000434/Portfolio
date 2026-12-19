@@ -97,17 +97,6 @@ button {
   }
 }
 
-@keyframes hover-role-token-in {
-  0% {
-    opacity: 0;
-    transform: translateY(0.18em);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes hover-role-token-out {
   0% {
     opacity: 1;
@@ -116,15 +105,6 @@ button {
   100% {
     opacity: 0;
     transform: translateY(-0.18em);
-  }
-}
-
-@keyframes shimmer-move {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
   }
 }
 
@@ -203,32 +183,6 @@ button {
   background-image: var(--butterfly-turn-sheet);
   background-size: 300% 100%;
   animation: 0.22s steps(3) both butterfly-turn-frames;
-}
-
-/* ==========================================================================
-   ASCII Corner Portrait
-   ========================================================================== */
-.ascii-corner-portrait {
-  z-index: 0;
-  aspect-ratio: 3/4;
-  pointer-events: none;
-  opacity: 0.52;
-  filter: saturate(0.88) contrast(0.96);
-  width: max(18rem, min(27vw, 28rem));
-  position: fixed;
-  bottom: -2.5rem;
-  right: -1.5rem;
-  -webkit-mask-image: radial-gradient(98% 105% at 100% 100%, #000 42%, rgba(0,0,0,0.9) 58%, rgba(0,0,0,0.4) 77%, transparent 100%);
-  mask-image: radial-gradient(98% 105% at 100% 100%, #000 42%, rgba(0,0,0,0.9) 58%, rgba(0,0,0,0.4) 77%, transparent 100%);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  transition: opacity 0.5s ease;
-}
-
-@media (max-width: 1023px) {
-  .ascii-corner-portrait {
-    display: none;
-  }
 }
 
 /* ==========================================================================
@@ -371,19 +325,8 @@ button {
 }
 
 /* ==========================================================================
-   Flow Tokens & Shimmer
+   Shimmer Links
    ========================================================================== */
-.flow-token-stream {
-  display: inline;
-}
-
-.flow-token {
-  display: inline-block;
-  opacity: 1;
-  animation: flow-token-in var(--flow-token-duration, 250ms) cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--flow-token-delay, 0ms);
-}
-
 .shimmer-text {
   position: relative;
   display: inline-block;
@@ -426,7 +369,7 @@ button {
 
 .hover-roles__token {
   display: inline-block;
-  animation: hover-role-token-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: flow-token-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hover-roles__stream[data-closing="true"] .hover-roles__token {
@@ -542,22 +485,64 @@ button {
   color: #047857;
 }
 
-.badge-acquihired {
-  border-color: #e4e4e7;
-  background-color: #f4f4f5;
-  color: #52525b;
+/* ==========================================================================
+   Blog Post Prose (styles the HTML in siteData.blogs[].contentHtml)
+   ========================================================================== */
+.blog-prose h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #18181b;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-top: 1rem;
 }
 
-.badge-discontinued {
-  border-color: #e4e4e7;
+.blog-prose blockquote {
+  border-left: 2px solid #18181b;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #27272a;
+  font-size: 0.875rem;
+}
+
+.blog-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
   background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.blog-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #a1a1aa;
+}
+
+.blog-prose a:hover {
+  text-decoration-color: #09090b;
+}
+
+/* ==========================================================================
+   Footer Links
+   ========================================================================== */
+.footer-link {
   color: #71717a;
+  transition: color 150ms;
 }
 
-.badge-under-construction {
-  border-color: #fed7aa;
-  background-color: #fff7ed;
-  color: #c2410c;
+.footer-link:hover {
+  color: #09090b;
+}
+
+.footer-link--featured {
+  color: #059669;
+  font-weight: 500;
+}
+
+.footer-link--featured:hover {
+  color: #047857;
 }
 
 /* ==========================================================================

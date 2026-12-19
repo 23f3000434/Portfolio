@@ -214,9 +214,9 @@ export default function HomePage({ onNavigate }) {
               style={{ color: '#d97706', fontWeight: 500 }}
               onClick={() => onNavigate('/hobbies')}
             >
-              <span style={{ marginRight: '4px' }}>📖</span>Dostoevsky, Marcus Aurelius & Sherlock Holmes
+              <span style={{ marginRight: '4px' }}>📖</span>Crime and Punishment
             </ProjectHoverTarget>
-            <span style={{ color: '#71717a' }}> — Crime and Punishment, Meditations & The Courage to Be Disliked</span>
+            <span style={{ color: '#71717a' }}> by Dostoevsky — with Marcus Aurelius' Meditations as the daily guide</span>
           </div>
 
           <div>

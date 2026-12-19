@@ -2,24 +2,9 @@ import React from 'react';
 import TopographyCanvas from '../components/TopographyCanvas';
 import TiltedProjectScreen from '../components/TiltedProjectScreen';
 import Footer from '../components/Footer';
-import { siteData } from '../data/siteData';
+import { siteData, getProjectHost } from '../data/siteData';
 
 export default function ProjectsPage({ onNavigate }) {
-  const getBadgeClass = (badge) => {
-    switch (badge?.toLowerCase()) {
-      case 'live in prod':
-        return 'badge-done';
-      case 'award winner':
-        return 'badge-done';
-      case 'client prod':
-        return 'badge-done';
-      case 'done':
-        return 'badge-done';
-      default:
-        return 'badge-done';
-    }
-  };
-
   return (
     <main
       style={{
@@ -101,7 +86,7 @@ export default function ProjectsPage({ onNavigate }) {
                   {proj.title}
                 </h2>
                 {proj.badge && (
-                  <span className={`badge ${getBadgeClass(proj.badge)}`}>
+                  <span className="badge badge-done">
                     {proj.badge}
                   </span>
                 )}
@@ -158,15 +143,7 @@ export default function ProjectsPage({ onNavigate }) {
                   imageSrc={proj.previewImage}
                   alt={`${proj.title} screen interface preview`}
                   title={proj.title}
-                  url={
-                    proj.slug === 'prism-playground'
-                      ? 'prism-playground-alpha.vercel.app'
-                      : proj.slug === 'butterlane'
-                      ? 'cake-shop-management-five.vercel.app'
-                      : proj.slug === 'safewaves'
-                      ? 'safewaves.vercel.app'
-                      : 'internship-placement-portal-steel.vercel.app'
-                  }
+                  url={getProjectHost(proj)}
                   badge={proj.badge}
                   initialTilt={{ x: 5, y: idx % 2 === 0 ? -7 : 7 }}
                 />
