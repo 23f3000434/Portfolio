@@ -27,6 +27,45 @@ export const siteData = {
       }
     ]
   },
+  "achievements": [
+    {
+      "id": "hhgoa",
+      "label": "RANK #11",
+      "icon": "🏆",
+      "title": "HackerHouse Goa Hackathon",
+      "detail": "top 11 out of 50,000+ national registrations",
+      "accent": "#2563eb",
+      "accentBorder": "#93c5fd"
+    },
+    {
+      "id": "aiimpact",
+      "label": "NATIONAL TOP 20",
+      "icon": "⚡",
+      "title": "AI Impact Summit",
+      "detail": "national finalist (top 20 of 40,000+ builders)",
+      "accent": "#d97706",
+      "accentBorder": "#f59e0b"
+    },
+    {
+      "id": "indianext",
+      "label": "TOP 30 FINALIST",
+      "icon": "🛡️",
+      "title": "IndiaNext Hackathon",
+      "detail": "top 30 of 300+ teams (SafeWaves)",
+      "accent": "#059669",
+      "accentBorder": "#a7f3d0",
+      "link": "/projects/safewaves"
+    },
+    {
+      "id": "tutor",
+      "label": "AI STARTUP TUTOR",
+      "icon": "👨‍🏫",
+      "title": "Product Engineering",
+      "detail": "lectures & mentoring for Grade 11–12",
+      "accent": "#7c3aed",
+      "accentBorder": "#c4b5fd"
+    }
+  ],
   "hoverStories": {
     "hhgoa": {
       "title": "HackerHouse Goa Hackathon (National Rank #11)",
@@ -122,6 +161,7 @@ export const siteData = {
   "projects": [
     {
       "slug": "prism-playground",
+      "storyKey": "prism",
       "title": "Prism Playground",
       "subtitle": "Interactive Glass Workspace for React Finance Components",
       "date": "august, 2026",
@@ -166,6 +206,7 @@ export const siteData = {
     },
     {
       "slug": "butterlane",
+      "storyKey": "cakeshop",
       "title": "Butterlane",
       "subtitle": "Artisan Bakery & Cake Shop Management System",
       "date": "june, 2026",
@@ -210,6 +251,7 @@ export const siteData = {
     },
     {
       "slug": "safewaves",
+      "storyKey": "safewaves",
       "title": "SafeWaves",
       "subtitle": "Real-Time Web Security & Threat Monitoring Platform",
       "date": "march, 2026",
@@ -255,6 +297,7 @@ export const siteData = {
     },
     {
       "slug": "interntrack",
+      "storyKey": "interntrack",
       "title": "InternTrack",
       "subtitle": "Centralized 4D Training & Placement Management Portal",
       "date": "january, 2026",

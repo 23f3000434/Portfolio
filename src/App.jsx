@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import VideoLoader from './components/VideoLoader';
 import CustomCursor from './components/CustomCursor';
@@ -10,6 +10,25 @@ import BlogPostPage from './pages/BlogPostPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import HobbiesPage from './pages/HobbiesPage';
+
+// First match wins; capture groups are passed to render as slugs. "/blogs" is an alias of "/blog".
+const ROUTES = [
+  { pattern: /^\/$/, render: (nav) => <HomePage onNavigate={nav} /> },
+  { pattern: /^\/blogs?$/, render: (nav) => <BlogPage onNavigate={nav} /> },
+  { pattern: /^\/blogs?\/([^/]+)$/, render: (nav, slug) => <BlogPostPage slug={slug} onNavigate={nav} /> },
+  { pattern: /^\/projects$/, render: (nav) => <ProjectsPage onNavigate={nav} /> },
+  { pattern: /^\/projects\/([^/]+)$/, render: (nav, slug) => <ProjectDetailPage slug={slug} onNavigate={nav} /> },
+  { pattern: /^\/hobbies$/, render: () => <HobbiesPage /> },
+];
+
+function renderRoute(path, navigate) {
+  const normalized = path.replace(/\/+$/, '') || '/';
+  for (const { pattern, render } of ROUTES) {
+    const match = normalized.match(pattern);
+    if (match) return render(navigate, ...match.slice(1));
+  }
+  return <HomePage onNavigate={navigate} />; // unknown paths fall back to home
+}
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname || '/');
@@ -61,37 +80,13 @@ export default function App() {
     return () => window.removeEventListener('site-ready', handleSiteReady);
   }, []);
 
-  const navigate = (path) => {
-    if (path !== currentPath) {
-      window.history.pushState({}, '', path);
-      setCurrentPath(path);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const renderPage = () => {
-    if (currentPath === '/' || currentPath === '') {
-      return <HomePage onNavigate={navigate} />;
-    }
-    if (currentPath === '/blog' || currentPath === '/blog/' || currentPath === '/blogs' || currentPath === '/blogs/') {
-      return <BlogPage onNavigate={navigate} />;
-    }
-    if (currentPath.startsWith('/blog/') || currentPath.startsWith('/blogs/')) {
-      const slug = currentPath.replace(/^\/(blog|blogs)\//, '').replace(/\/$/, '');
-      return <BlogPostPage slug={slug} onNavigate={navigate} />;
-    }
-    if (currentPath === '/projects' || currentPath === '/projects/') {
-      return <ProjectsPage onNavigate={navigate} />;
-    }
-    if (currentPath.startsWith('/projects/')) {
-      const slug = currentPath.replace('/projects/', '').replace(/\/$/, '');
-      return <ProjectDetailPage slug={slug} onNavigate={navigate} />;
-    }
-    if (currentPath === '/hobbies' || currentPath === '/hobbies/') {
-      return <HobbiesPage onNavigate={navigate} />;
-    }
-    return <HomePage onNavigate={navigate} />;
-  };
+  // Stable across renders, so listeners that depend on it (e.g. Navbar shortcuts) aren't re-bound.
+  const navigate = useCallback((path) => {
+    if (path === window.location.pathname) return;
+    window.history.pushState({}, '', path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   return (
     <ProjectHoverProvider>
@@ -121,7 +116,7 @@ export default function App() {
             soundEnabled={soundEnabled}
             setSoundEnabled={setSoundEnabled}
           />
-          {renderPage()}
+          {renderRoute(currentPath, navigate)}
         </div>
       </div>
     </ProjectHoverProvider>
