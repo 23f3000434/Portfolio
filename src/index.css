@@ -1664,3 +1664,22 @@ html.is-charging * {
     padding-left: 34px;
   }
 }
+
+/* phones: the navbar wraps instead of pushing the page wider than the screen */
+@media (max-width: 640px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+  }
+
+  .nav-link__key,
+  .site-nav .utility-label {
+    display: none; /* no keyboard shortcuts on a phone; the buttons keep their icons */
+  }
+}
