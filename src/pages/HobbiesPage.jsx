@@ -1,6 +1,7 @@
 import React from 'react';
 import TopographyCanvas from '../components/TopographyCanvas';
 import FluteRecital from '../components/FluteRecital';
+import BansuriDock from '../components/BansuriDock';
 import Footer from '../components/Footer';
 import { SectionHeader } from '../components/ui';
 import { siteData } from '../data/siteData';
@@ -98,6 +99,9 @@ export default function HobbiesPage() {
       <section style={{ marginBottom: '3rem' }}>
         <SectionHeader icon="🪈" title="Bansuri Flute Recital" caption="hover to play" />
         <FluteRecital />
+        <p className="bansuri-hint">
+          or play one yourself: the bansuri is at the bottom of the page. keep playing and see who comes to listen under the tree.
+        </p>
       </section>
 
       <section style={{ marginBottom: '3rem' }}>
@@ -119,6 +123,8 @@ export default function HobbiesPage() {
       </section>
 
       <Footer />
+      <div className="bansuri-spacer" aria-hidden="true" />
+      <BansuriDock />
     </main>
   );
 }

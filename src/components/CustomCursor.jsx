@@ -145,7 +145,7 @@ export default function CustomCursor() {
       lastActivity = performance.now();
       stopChase();
       // no thunderbolt while rolling snow or while the snowman is armed
-      const busy = document.documentElement.classList.contains('snowman-armed') || e.target.closest?.('.snow-ground');
+      const busy = document.documentElement.classList.contains('snowman-armed') || e.target.closest?.('.snow-ground, .bansuri-dock');
       if (canZap && !busy && e.button === 0) press = { x: e.clientX, y: e.clientY, t: performance.now() };
     };
 

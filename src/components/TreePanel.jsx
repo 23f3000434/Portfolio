@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { SEASONS, drawLeafShape, paintTree, planTree } from '../lib/tree-painter';
 import { useTheme } from '../theme';
 import WinterWorld from './WinterWorld';
+import FluteScene from './FluteScene';
 
 // The big painted tree on the left of the layout (a banner across the top on small screens).
 // - One canvas per season, all painted from the same plan, so switching crossfades the colours
@@ -228,6 +229,7 @@ export default function TreePanel() {
                 style={{ left: p.x - 12, top: p.y }}
               />
             ))}
+            <FluteScene plan={plan} season={season} />
             {season === 'winter' && <WinterWorld plan={plan} artRef={artRef} />}
             <span
               className="tree-firefly-home"
