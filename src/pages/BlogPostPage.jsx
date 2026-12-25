@@ -28,7 +28,7 @@ export default function BlogPostPage({ slug, onNavigate }) {
       <div style={{ marginBottom: '2rem' }}>
         <time
           dateTime={post.dateIso}
-          style={{ display: 'block', fontSize: '0.75rem', color: '#71717a', marginBottom: '0.5rem' }}
+          style={{ display: 'block', fontSize: '0.75rem', color: 'var(--ink-6)', marginBottom: '0.5rem' }}
         >
           {post.date}
         </time>
@@ -42,7 +42,7 @@ export default function BlogPostPage({ slug, onNavigate }) {
         className="blog-prose"
         onClick={handleProseClick}
         style={{
-          color: '#3f3f46',
+          color: 'var(--ink-4)',
           fontSize: '0.9375rem',
           lineHeight: 1.7,
           display: 'flex',

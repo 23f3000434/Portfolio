@@ -53,7 +53,7 @@ export default function Footer() {
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: '1rem',
-          borderTop: '1px solid #e4e4e7',
+          borderTop: '1px solid var(--line)',
           paddingTop: '1.25rem',
           fontSize: '0.8125rem',
           fontFamily: 'var(--font-mono, monospace)',
@@ -84,7 +84,7 @@ export default function Footer() {
           </a>
         </nav>
 
-        <div style={{ color: '#a1a1aa', fontSize: '0.75rem' }}>
+        <div style={{ color: 'var(--ink-7)', fontSize: '0.75rem' }}>
           {siteData.author.name.toLowerCase()} · iit madras '27
         </div>
       </div>

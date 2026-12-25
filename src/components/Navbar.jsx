@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { CURSOR_OPTIONS, useCursorType } from './CustomCursor';
 import { Link } from './ui';
+import { toggleTheme, useTheme } from '../theme';
 
 const RESUME_URL = '/AshitoshJagtapResume.pdf';
 
@@ -27,6 +28,24 @@ function toggleSound() {
 }
 
 const openResume = () => window.open(RESUME_URL, '_blank');
+
+function ThemeToggle() {
+  const theme = useTheme();
+  const night = theme === 'night';
+  return (
+    <button
+      type="button"
+      id="theme-toggle"
+      onClick={(e) => toggleTheme(e.currentTarget)}
+      className={`sound-toggle-btn theme-toggle${night ? ' sound-on' : ''}`}
+      title={night ? 'Switch to day [n]' : 'Switch to night [n]'}
+      aria-label={night ? 'Switch to day mode' : 'Switch to night mode'}
+    >
+      <span className="theme-toggle__icon" aria-hidden="true">{night ? '☾' : '☀'}</span>
+      <span className="utility-label">{night ? 'night' : 'day'}</span>
+    </button>
+  );
+}
 
 function CursorMenu() {
   const [cursorType, setCursorType] = useCursorType();
@@ -124,6 +143,7 @@ export default function Navbar({ currentPath, onNavigate, soundEnabled, setSound
       if (item) onNavigate(item.path);
       else if (key === 'm') toggleSound();
       else if (key === 'r') openResume();
+      else if (key === 'n') toggleTheme(document.getElementById('theme-toggle'));
     };
 
     document.addEventListener('keydown', handleKeyDown);
@@ -158,6 +178,7 @@ export default function Navbar({ currentPath, onNavigate, soundEnabled, setSound
 
       {/* Right-aligned utility controls */}
       <div className="nav-utilities">
+        <ThemeToggle />
         <CursorMenu />
 
         <button

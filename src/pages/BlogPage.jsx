@@ -27,7 +27,7 @@ export default function BlogPage({ onNavigate }) {
             className="blog-list-item"
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.15rem' }}>
-              <time dateTime={post.dateIso} style={{ fontSize: '0.75rem', color: '#71717a' }}>
+              <time dateTime={post.dateIso} style={{ fontSize: '0.75rem', color: 'var(--ink-6)' }}>
                 {post.date}
               </time>
               {post.category && (
@@ -35,14 +35,14 @@ export default function BlogPage({ onNavigate }) {
               )}
             </div>
 
-            <h2 style={{ fontSize: '1rem', fontWeight: 500, color: '#18181b' }}>{post.title}</h2>
-            <p style={{ fontSize: '0.875rem', color: '#52525b', lineHeight: 1.5 }}>{post.summary}</p>
+            <h2 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--ink-2)' }}>{post.title}</h2>
+            <p style={{ fontSize: '0.875rem', color: 'var(--ink-5)', lineHeight: 1.5 }}>{post.summary}</p>
           </Link>
         ))}
       </div>
 
       {/* Memes Section under Blog */}
-      <section style={{ marginTop: '3.5rem', paddingTop: '1.75rem', borderTop: '1px solid #e4e4e7' }}>
+      <section style={{ marginTop: '3.5rem', paddingTop: '1.75rem', borderTop: '1px solid var(--line)' }}>
         <SectionHeader icon="🐸" title="memes & terminal humor" caption="unfiltered dev life" plain />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem' }}>
@@ -58,7 +58,7 @@ export default function BlogPage({ onNavigate }) {
                   width: '100%',
                   aspectRatio: '1 / 1',
                   overflow: 'hidden', // keeps tall memes from stretching the square
-                  backgroundColor: '#f8fafc',
+                  backgroundColor: 'var(--surface-2)',
                   padding: '6px',
                   display: 'flex',
                   alignItems: 'center',

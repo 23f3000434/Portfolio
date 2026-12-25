@@ -65,11 +65,11 @@ export function SectionHeader({ icon, title, caption, plain = false }) {
 export function NotFound({ message, backTo, backLabel, onNavigate }) {
   return (
     <main style={{ maxWidth: '38rem', marginTop: '2rem' }}>
-      <p style={{ color: '#71717a' }}>{message}</p>
+      <p style={{ color: 'var(--ink-6)' }}>{message}</p>
       <Link
         to={backTo}
         onNavigate={onNavigate}
-        style={{ display: 'inline-block', marginTop: '1rem', color: '#18181b', textDecoration: 'underline' }}
+        style={{ display: 'inline-block', marginTop: '1rem', color: 'var(--ink-2)', textDecoration: 'underline' }}
       >
         ← {backLabel}
       </Link>

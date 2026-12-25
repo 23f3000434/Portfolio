@@ -6,6 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ashitosh Jagtap — Full-Stack Developer &amp; ML Engineer</title>
     <meta name="description" content="Full-stack developer and ML engineer. BS in Data Science at IIT Madras. Architecting AI-powered cyber defense, real-time platforms, and audio classification systems." />
+    <script>
+      // Set the day/night theme before first paint (same rules as src/theme.js).
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'night' && t !== 'day') {
+          var h = new Date().getHours();
+          t = h >= 19 || h < 6 ? 'night' : 'day';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

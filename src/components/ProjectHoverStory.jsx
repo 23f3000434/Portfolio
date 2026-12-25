@@ -68,15 +68,15 @@ export function ProjectHoverStory() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-              <span style={{ fontWeight: 600, color: '#18181b', fontSize: '0.875rem' }}>
+              <span style={{ fontWeight: 600, color: 'var(--ink-2)', fontSize: '0.875rem' }}>
                 {story.title}
               </span>
-              <span style={{ color: '#71717a', fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>
+              <span style={{ color: 'var(--ink-6)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>
                 ({story.duration})
               </span>
             </div>
             {story.paragraphs.map((para, idx) => (
-              <p key={idx} style={{ color: '#52525b', fontSize: '0.875rem', lineHeight: 1.6 }}>
+              <p key={idx} style={{ color: 'var(--ink-5)', fontSize: '0.875rem', lineHeight: 1.6 }}>
                 {para}
               </p>
             ))}
@@ -91,13 +91,13 @@ export function ProjectHoverStory() {
               animation: 'flow-token-in 250ms ease-out both',
             }}
           >
-            <p style={{ color: '#52525b', fontSize: '0.875rem', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--ink-5)', fontSize: '0.875rem', lineHeight: 1.6 }}>
               {siteData.author.bio}
             </p>
-            <p style={{ color: '#52525b', fontSize: '0.875rem', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--ink-5)', fontSize: '0.875rem', lineHeight: 1.6 }}>
               {siteData.author.aside}
             </p>
-            <p style={{ color: '#52525b', fontSize: '0.875rem', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--ink-5)', fontSize: '0.875rem', lineHeight: 1.6 }}>
               {siteData.author.activity}
             </p>
           </div>

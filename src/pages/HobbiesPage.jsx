@@ -8,7 +8,7 @@ import { siteData } from '../data/siteData';
 function SketchCard({ sketch }) {
   return (
     <div data-butterfly-perch={`sketch-${sketch.id}`} className="card" style={{ borderRadius: '0.75rem' }}>
-      <div style={{ width: '100%', aspectRatio: '4/5', backgroundColor: '#f4f4f5', overflow: 'hidden' }}>
+      <div style={{ width: '100%', aspectRatio: '4/5', backgroundColor: 'var(--surface-2)', overflow: 'hidden' }}>
         <img
           src={sketch.src}
           alt={sketch.title}
@@ -18,8 +18,8 @@ function SketchCard({ sketch }) {
         />
       </div>
       <div style={{ padding: '0.625rem 0.75rem' }}>
-        <h3 style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#09090b' }}>{sketch.title}</h3>
-        <p style={{ fontSize: '0.72rem', color: '#71717a', marginTop: '2px' }}>{sketch.medium}</p>
+        <h3 style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--ink)' }}>{sketch.title}</h3>
+        <p style={{ fontSize: '0.72rem', color: 'var(--ink-6)', marginTop: '2px' }}>{sketch.medium}</p>
       </div>
     </div>
   );
@@ -44,7 +44,7 @@ function BookCard({ book }) {
           overflow: 'hidden',
           boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08)',
           border: '1px solid rgba(0, 0, 0, 0.08)',
-          backgroundColor: '#f4f4f5',
+          backgroundColor: 'var(--surface-2)',
           flexShrink: 0,
         }}
       >
@@ -60,7 +60,7 @@ function BookCard({ book }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#09090b' }}>{book.title}</h3>
+            <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--ink)' }}>{book.title}</h3>
             {book.status && (
               <span className={`tag ${inProgress ? 'tag--warm' : 'tag--neutral'}`}>
                 {inProgress && '📖 '}
@@ -68,12 +68,12 @@ function BookCard({ book }) {
               </span>
             )}
           </div>
-          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: '#71717a' }}>
+          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--ink-6)' }}>
             {book.author} · {book.year}
           </span>
         </div>
 
-        <p style={{ fontSize: '0.8125rem', color: '#52525b', lineHeight: 1.6 }}>{book.thought}</p>
+        <p style={{ fontSize: '0.8125rem', color: 'var(--ink-5)', lineHeight: 1.6 }}>{book.thought}</p>
       </div>
     </article>
   );

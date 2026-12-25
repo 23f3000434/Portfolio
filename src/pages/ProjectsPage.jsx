@@ -19,12 +19,12 @@ function ProjectCard({ project, index, onNavigate }) {
       {/* Header: Title, Badge, Date */}
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.35rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#09090b', letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--ink)', letterSpacing: '-0.02em' }}>
             <Link to={detailPath} onNavigate={onNavigate}>{project.title}</Link>
           </h2>
           {project.badge && <span className="badge badge-done">{project.badge}</span>}
         </div>
-        <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#71717a' }}>
+        <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--ink-6)' }}>
           {project.date}
         </span>
       </div>
@@ -50,12 +50,12 @@ function ProjectCard({ project, index, onNavigate }) {
           <span>{project.award}</span>
         </div>
       ) : (
-        <div style={{ fontSize: '0.78rem', color: '#71717a', marginBottom: '0.5rem' }}>
+        <div style={{ fontSize: '0.78rem', color: 'var(--ink-6)', marginBottom: '0.5rem' }}>
           {project.subtitle}
         </div>
       )}
 
-      <p style={{ fontSize: '0.84rem', color: '#52525b', lineHeight: 1.55, marginBottom: '0.75rem' }}>
+      <p style={{ fontSize: '0.84rem', color: 'var(--ink-5)', lineHeight: 1.55, marginBottom: '0.75rem' }}>
         {project.summary}
       </p>
 
@@ -76,7 +76,7 @@ function ProjectCard({ project, index, onNavigate }) {
       {/* Feature highlights */}
       <ul style={{ listStyle: 'none', margin: '0.75rem 0 1rem 0', display: 'flex', flexDirection: 'column', gap: '0.35rem', flexGrow: 1 }}>
         {project.features?.slice(0, 3).map((feat) => (
-          <li key={feat} style={{ fontSize: '0.78rem', color: '#64748b', display: 'flex', alignItems: 'flex-start', gap: '0.5rem', lineHeight: 1.45 }}>
+          <li key={feat} style={{ fontSize: '0.78rem', color: 'var(--ink-6)', display: 'flex', alignItems: 'flex-start', gap: '0.5rem', lineHeight: 1.45 }}>
             <span style={{ color: '#059669', fontSize: '0.75rem', marginTop: '1px' }}>▹</span>
             <span>{feat}</span>
           </li>
@@ -84,7 +84,7 @@ function ProjectCard({ project, index, onNavigate }) {
       </ul>
 
       {/* Links */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.8125rem', borderTop: '1px solid #f1f5f9', paddingTop: '0.875rem', marginTop: 'auto' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.8125rem', borderTop: '1px solid var(--surface-2)', paddingTop: '0.875rem', marginTop: 'auto' }}>
         {project.links?.map((link, lIdx) => (
           <a
             key={link.url}

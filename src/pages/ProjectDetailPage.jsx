@@ -31,12 +31,12 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
       </div>
 
       {project.date && (
-        <time style={{ display: 'block', fontSize: '0.8125rem', color: '#71717a', marginBottom: '1.25rem' }}>
+        <time style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--ink-6)', marginBottom: '1.25rem' }}>
           {project.date}
         </time>
       )}
 
-      <p style={{ fontSize: '1rem', color: '#3f3f46', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+      <p style={{ fontSize: '1rem', color: 'var(--ink-4)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
         {project.description}
       </p>
 
@@ -62,16 +62,16 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
             gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))',
             gap: '0.75rem 1.5rem',
             padding: '1rem 0',
-            borderTop: '1px solid #e4e4e7',
-            borderBottom: '1px solid #e4e4e7',
+            borderTop: '1px solid var(--line)',
+            borderBottom: '1px solid var(--line)',
             fontSize: '0.875rem',
             marginBottom: '2rem',
           }}
         >
           {project.meta.map((m) => (
             <div key={m.term} style={{ display: 'flex', gap: '0.75rem' }}>
-              <dt style={{ width: '4.5rem', flexShrink: 0, color: '#71717a' }}>{m.term}</dt>
-              <dd style={{ color: '#27272a' }}>{m.desc}</dd>
+              <dt style={{ width: '4.5rem', flexShrink: 0, color: 'var(--ink-6)' }}>{m.term}</dt>
+              <dd style={{ color: 'var(--ink-3)' }}>{m.desc}</dd>
             </div>
           ))}
         </dl>
@@ -80,13 +80,13 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
       {/* What it does */}
       {project.features?.length > 0 && (
         <section style={{ marginBottom: '2rem' }}>
-          <h2 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#09090b', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.75rem' }}>
             what it does
           </h2>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {project.features.map((feat) => (
-              <li key={feat} style={{ display: 'flex', gap: '0.5rem', fontSize: '0.875rem', color: '#52525b' }}>
-                <span style={{ color: '#a1a1aa' }}>—</span>
+              <li key={feat} style={{ display: 'flex', gap: '0.5rem', fontSize: '0.875rem', color: 'var(--ink-5)' }}>
+                <span style={{ color: 'var(--ink-7)' }}>—</span>
                 <span>{feat}</span>
               </li>
             ))}
@@ -109,7 +109,7 @@ export default function ProjectDetailPage({ slug, onNavigate }) {
                 gap: '0.35rem',
                 fontSize: '0.875rem',
                 fontWeight: 500,
-                color: '#18181b',
+                color: 'var(--ink-2)',
                 textDecoration: 'underline',
                 textUnderlineOffset: '3px',
               }}

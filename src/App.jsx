@@ -3,6 +3,8 @@ import Navbar from './components/Navbar';
 import VideoLoader from './components/VideoLoader';
 import CustomCursor from './components/CustomCursor';
 import ButterflyGarden from './components/ButterflyGarden';
+import FireflyField from './components/FireflyField';
+import { useTheme } from './theme';
 import { ProjectHoverProvider } from './components/ProjectHoverStory';
 import HomePage from './pages/HomePage';
 import BlogPage from './pages/BlogPage';
@@ -35,6 +37,7 @@ export default function App() {
   // Starts false: browsers usually block autoplay until a gesture, and the
   // audio element's 'play' event (wired up in Navbar) flips this on when it really plays.
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const theme = useTheme();
 
   useEffect(() => {
     const handlePopState = () => {
@@ -96,8 +99,8 @@ export default function App() {
       {/* Pikachu / Interactive Character Follower Cursor */}
       <CustomCursor />
 
-      {/* Autonomous Butterfly Garden with Smooth Travelling Animation */}
-      <ButterflyGarden />
+      {/* Butterflies by day, fireflies by night */}
+      {theme === 'night' ? <FireflyField /> : <ButterflyGarden />}
 
       {/* Persistent Background Lofi Audio Player (Ninja Hattori Soothing Melody) */}
       <audio

@@ -15,7 +15,7 @@ function AchievementCard({ achievement, onNavigate }) {
       {...(link && { to: link, onNavigate })}
       data-butterfly-perch={`achievement-${id}`}
       className="achievement-card"
-      style={{ '--accent': accent, '--accent-border': accentBorder }}
+      style={{ '--accent-day': accent, '--accent-border': accentBorder }}
     >
       <div className="achievement-card__top">
         <span className="achievement-card__label">{label}</span>
@@ -35,23 +35,23 @@ export default function HomePage({ onNavigate }) {
       <main style={{ maxWidth: '34rem', marginTop: '1rem', position: 'relative', zIndex: 10 }}>
         {/* Title and Age */}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', marginBottom: '0.5rem' }}>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 600, color: '#09090b', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--ink)', letterSpacing: '-0.02em' }}>
             {author.name}
           </h1>
-          <span style={{ fontSize: '0.875rem', color: '#71717a' }}>
+          <span style={{ fontSize: '0.875rem', color: 'var(--ink-6)' }}>
             {author.age}
           </span>
         </div>
 
         {/* Roles line with interactive hover stream */}
-        <div style={{ fontSize: '0.875rem', color: '#52525b', marginBottom: '1.5rem' }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--ink-5)', marginBottom: '1.5rem' }}>
           <span>i can be </span>
           <HoverRoles />
         </div>
 
         {/* Achievements Spotlight Grid */}
         <div style={{ marginBottom: '1.75rem' }}>
-          <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717a', marginBottom: '0.625rem' }}>
+          <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--ink-6)', marginBottom: '0.625rem' }}>
             key milestones & national hackathons
           </div>
           <div className="achievement-grid">
@@ -62,18 +62,18 @@ export default function HomePage({ onNavigate }) {
         </div>
 
         {/* Narrative & Lifestyle timeline */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.875rem', color: '#52525b', marginBottom: '1.75rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.875rem', color: 'var(--ink-5)', marginBottom: '1.75rem' }}>
           <div>
             studying bs data science @{' '}
             <ProjectHoverTarget
               project="iitmadras"
               data-butterfly-perch="iitmadras"
               className="shimmer-text"
-              style={{ color: '#991b1b', fontWeight: 500 }}
+              style={{ color: 'var(--iitm-red)', fontWeight: 500 }}
             >
               <span style={{ marginRight: '4px' }}>🎓</span>IIT Madras
             </ProjectHoverTarget>
-            <span style={{ color: '#71717a' }}> ('23 — '27) · algorithms & modern systems</span>
+            <span style={{ color: 'var(--ink-6)' }}> ('23 — '27) · algorithms & modern systems</span>
           </div>
 
           <div>
@@ -87,7 +87,7 @@ export default function HomePage({ onNavigate }) {
             >
               <span style={{ marginRight: '4px' }}>📖</span>Crime and Punishment
             </ProjectHoverTarget>
-            <span style={{ color: '#71717a' }}> by Dostoevsky — with Marcus Aurelius' Meditations as the daily guide</span>
+            <span style={{ color: 'var(--ink-6)' }}> by Dostoevsky — with Marcus Aurelius' Meditations as the daily guide</span>
           </div>
 
           <div>
@@ -106,12 +106,12 @@ export default function HomePage({ onNavigate }) {
               project="sketching"
               data-butterfly-perch="sketching"
               className="shimmer-text"
-              style={{ color: '#4b5563', fontWeight: 500 }}
+              style={{ color: 'var(--ink-5)', fontWeight: 500 }}
               onClick={() => onNavigate('/hobbies')}
             >
               <span style={{ marginRight: '3px' }}>✏️</span>pencil sketching
             </ProjectHoverTarget>
-            <span style={{ color: '#71717a' }}> & swimming laps to clear my head</span>
+            <span style={{ color: 'var(--ink-6)' }}> & swimming laps to clear my head</span>
           </div>
 
           <div>
@@ -123,7 +123,7 @@ export default function HomePage({ onNavigate }) {
                   project={proj.storyKey}
                   data-butterfly-perch={`${proj.storyKey}-link`}
                   className="shimmer-text"
-                  style={{ color: '#18181b', fontWeight: 500 }}
+                  style={{ color: 'var(--ink-2)', fontWeight: 500 }}
                   onClick={() => onNavigate(`/projects/${proj.slug}`)}
                 >
                   {proj.title.toLowerCase()}
@@ -140,7 +140,7 @@ export default function HomePage({ onNavigate }) {
         <PhotoGrid />
 
         {/* P.S. line */}
-        <p style={{ fontSize: '0.75rem', color: '#71717a', paddingLeft: '1rem', marginTop: '1rem', marginBottom: '1rem' }}>
+        <p style={{ fontSize: '0.75rem', color: 'var(--ink-6)', paddingLeft: '1rem', marginTop: '1rem', marginBottom: '1rem' }}>
           {author.ps}
         </p>
 

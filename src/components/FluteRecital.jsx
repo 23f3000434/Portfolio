@@ -74,7 +74,7 @@ export default function FluteRecital() {
           maxWidth: '360px',
           borderRadius: '0.875rem',
           overflow: 'hidden',
-          border: '1px solid #e4e4e7',
+          border: '1px solid var(--line)',
           backgroundColor: '#09090b',
           boxShadow: isPlaying ? '0 14px 30px -4px rgba(0, 0, 0, 0.16)' : '0 4px 18px -2px rgba(0, 0, 0, 0.05)',
           transition: 'box-shadow 300ms ease, border-color 300ms ease',

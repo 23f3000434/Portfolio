@@ -9,7 +9,7 @@ const lerpScalar = (v1, v2, t) => v1 + (v2 - v1) * t;
 const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 const remap = (val, inMin, inMax, outMin, outMax) => ((val - inMin) / (inMax - inMin)) * (outMax - outMin) + outMin;
 
-export default function TopographyCanvas({ minLines = 2, maxLines = 45, lineWidth = 1, lineColor = 'rgba(0, 0, 0, 0.45)' }) {
+export default function TopographyCanvas({ minLines = 2, maxLines = 45, lineWidth = 1, lineColor }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
@@ -38,6 +38,14 @@ export default function TopographyCanvas({ minLines = 2, maxLines = 45, lineWidt
     };
 
     resize();
+
+    // Default line colour follows the theme (--topo-line in index.css)
+    let strokeColor = lineColor;
+    const readColor = () => {
+      if (!lineColor) strokeColor = getComputedStyle(container).getPropertyValue('--topo-line').trim() || 'rgba(0, 0, 0, 0.45)';
+    };
+    readColor();
+    window.addEventListener('themechange', readColor);
 
     const draw = () => {
       const rect = container.getBoundingClientRect();
@@ -68,7 +76,7 @@ export default function TopographyCanvas({ minLines = 2, maxLines = 45, lineWidt
       const b = clamp(remap(m.x, 0, width, 0.6, 0.4), 0.4, 0.6);
       p.bias = lerpScalar(p.bias, b, 0.05);
 
-      ctx.strokeStyle = lineColor;
+      ctx.strokeStyle = strokeColor;
       ctx.lineWidth = lineWidth;
 
       const total = Math.round(p.linesNumber);
@@ -109,6 +117,7 @@ export default function TopographyCanvas({ minLines = 2, maxLines = 45, lineWidt
     return () => {
       cancelAnimationFrame(animIdRef.current);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('themechange', readColor);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, [minLines, maxLines, lineWidth, lineColor]);
