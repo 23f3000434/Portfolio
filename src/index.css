@@ -631,7 +631,7 @@ button {
    ========================================================================== */
 .topography-bg-container {
   position: fixed;
-  inset: 0;
+  inset: 0 0 0 var(--tree-w);
   z-index: 0;
   pointer-events: none;
   opacity: 0.18;
@@ -1082,4 +1082,256 @@ html.is-charging * {
   62% { transform: translate(calc(-2px * var(--zap-power, 1)), 0); }
   76% { transform: translate(calc(1px * var(--zap-power, 1)), 0); }
   100% { transform: translate(0, 0); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0), 0 0 0 rgba(250, 204, 21, 0); }
+}
+
+/* ==========================================================================
+   Layout with the tree: tree on the left (sticky), content on the right.
+   Below 1024px the tree is a banner across the top.
+   ========================================================================== */
+:root {
+  --tree-w: 0px;
+}
+
+.tree-panel {
+  position: relative;
+  height: 300px;
+  margin: 0 -1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.tree-art__layer,
+.tree-art__petals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tree-art__layer {
+  opacity: 0;
+  transition: opacity 900ms ease, filter 600ms ease;
+}
+
+.tree-art__layer[data-active="true"] {
+  opacity: 1;
+}
+
+/* moonlit at night */
+:root[data-theme="night"] .tree-art__petals,
+:root[data-theme="night"] .tree-art__layer {
+  filter: brightness(0.5) saturate(0.65) hue-rotate(-10deg);
+}
+
+.tree-perch,
+.tree-firefly-home {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tree-perch {
+  width: 24px;
+  height: 12px; /* the butterflies skip perches 10px tall or less */
+}
+
+/* ---- winter: snow, snowman, blasters, shattering cards ---- */
+:root[data-season="winter"]:not([data-theme="night"]) {
+  --background: #f1f4f8;
+  --background-glass: rgba(241, 244, 248, 0.85);
+}
+
+:root[data-season="winter"] .butterfly-garden {
+  display: none; /* too cold to fly */
+}
+
+.tree-art__snowman {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+:root[data-theme="night"][data-season="winter"] .tree-art__layer {
+  filter: brightness(0.58) saturate(1.3); /* moonlit snow stays blue, not grey */
+}
+
+:root[data-theme="night"] .tree-art__snowman {
+  filter: brightness(0.72) saturate(0.8);
+}
+
+.snow-ground {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+.snow-ground:active {
+  cursor: grabbing;
+}
+
+.winter-fx {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+.winter-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  padding: 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-5);
+  pointer-events: none;
+}
+
+.winter-ui__hint {
+  text-align: center;
+}
+
+.winter-ui__btn {
+  pointer-events: auto;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-glass);
+  color: var(--ink-3);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.winter-ui__btn:hover {
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+
+.winter-ui__btn.is-primary {
+  color: #c2410c;
+  border-color: rgba(251, 146, 60, 0.5);
+}
+
+:root.snowman-armed,
+:root.snowman-armed * {
+  cursor: crosshair !important;
+}
+
+:root.snowman-armed .custom-cursor-follower {
+  opacity: 0 !important;
+}
+
+.is-shattered {
+  visibility: hidden !important;
+}
+
+.is-reforming {
+  animation: card-reform 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes card-reform {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.tree-seasons {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.tree-seasons__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: var(--ink-6);
+  border: 1px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.tree-seasons__btn:hover {
+  color: var(--ink-2);
+}
+
+.tree-seasons__btn.is-active {
+  color: var(--ink-2);
+  border-color: var(--line);
+  background-color: var(--surface-glass);
+}
+
+.tree-seasons__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@media (max-width: 1023px) {
+  .site-canvas {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .tree-panel {
+    height: 360px;
+    margin: 0 -2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --tree-w: clamp(380px, 40vw, 720px);
+  }
+
+  .site-canvas {
+    display: grid;
+    grid-template-columns: var(--tree-w) minmax(0, 1fr);
+    padding-left: 0;
+    padding-right: 2.5rem;
+    column-gap: 2rem;
+  }
+
+  .tree-panel {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  .main-content-column,
+  .site-canvas > .main-content-column {
+    width: 100%;
+    max-width: 54rem;
+    justify-self: center;
+  }
 }

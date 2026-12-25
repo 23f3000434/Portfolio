@@ -1,7 +1,7 @@
 // Pikachu's thunderbolt: one full-screen canvas, driven from the cursor's animation loop
 // (no loop of its own). Draws the charge-up sparks, the bolt, and the impact sparks.
 
-const ZAP_TARGETS = [
+export const ZAP_TARGETS = [
   '.achievement-card',
   '.project-card',
   '.card',

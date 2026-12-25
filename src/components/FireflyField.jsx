@@ -63,6 +63,10 @@ function spawn(w, h) {
     orbit: rand(0, Math.PI * 2),
     orbitRadius: rand(34, 90),
     orbitSpeed: rand(0.5, 1.1) * (Math.random() < 0.5 ? -1 : 1),
+    // most fireflies keep to the tree (see [data-firefly-home]); each has its own spot in it
+    homebody: Math.random() < 0.7,
+    hx: rand(0.08, 0.92),
+    hy: rand(0.1, 0.95),
   };
 }
 
@@ -86,25 +90,58 @@ export default function FireflyField() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.round(clamp((w * h) / 42000, 10, 30));
-      while (flies.length < count) flies.push(spawn(w, h));
+      const homeEl = document.querySelector('[data-firefly-home]')?.getBoundingClientRect();
+      while (flies.length < count) {
+        const fly = spawn(w, h);
+        // homebodies start in the tree, so the canopy glows from the first frame
+        if (fly.homebody && homeEl && homeEl.width > 40 && homeEl.bottom > 0) {
+          fly.x = homeEl.left + fly.hx * homeEl.width;
+          fly.y = homeEl.top + fly.hy * homeEl.height;
+        }
+        flies.push(fly);
+      }
       flies.length = count;
     };
     resize();
 
     const mouse = { x: -9999, y: -9999, speed: 0, lastMove: 0, present: false };
     let lastScrollY = window.scrollY;
+    let home = null;
+    let placedHome = false;
+    let homeClock = 0;
+    const readHome = () => {
+      const el = document.querySelector('[data-firefly-home]');
+      const r = el?.getBoundingClientRect();
+      // only while the tree is mostly on screen (on phones it scrolls away with the banner)
+      home = r && r.width > 40 && r.bottom > r.height * 0.5 && r.top < h - r.height * 0.5 ? r : null;
+    };
     let last = performance.now();
     let time = 0;
     let raf;
 
     const tick = (now) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
       time += dt;
 
       // the cursor's speed decays when it stops getting mousemove events
       mouse.speed *= 1 - ease(6, dt);
       const cursorResting = mouse.present && now - mouse.lastMove > 350;
+
+      homeClock -= dt;
+      if (homeClock <= 0) {
+        homeClock = 0.5;
+        readHome();
+        // on first load the tree may appear a moment after the fireflies: move them in once
+        if (home && !placedHome && time < 3) {
+          placedHome = true;
+          for (const f of flies) {
+            if (!f.homebody) continue;
+            f.x = home.left + f.hx * home.width;
+            f.y = home.top + f.hy * home.height;
+          }
+        }
+      }
 
       // scroll parallax: near fireflies move with the page more than far ones
       const scrollDy = window.scrollY - lastScrollY;
@@ -139,6 +176,17 @@ export default function FireflyField() {
           desiredVx = (tx - f.x) * 1.4;
           desiredVy = (ty - f.y) * 1.4;
           steer = 2.2;
+        }
+
+        // homebodies drift back to their spot in the canopy when they stray from it
+        if (home && f.homebody && steer === 1.2) {
+          const tx = home.left + f.hx * home.width;
+          const ty = home.top + f.hy * home.height;
+          const away = Math.hypot(tx - f.x, ty - f.y);
+          if (away > Math.min(home.width, home.height) * 0.28) {
+            desiredVx = ((tx - f.x) / away) * f.speed * 1.6 + desiredVx * 0.3;
+            desiredVy = ((ty - f.y) / away) * f.speed * 1.6 + desiredVy * 0.3;
+          }
         }
 
         // drift back when off-screen

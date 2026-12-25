@@ -114,7 +114,10 @@ export default function ButterflyGarden() {
         );
       });
       if (perches.length === 0) return null;
-      return perches[Math.floor(Math.random() * perches.length)];
+      // the tree is their favourite spot: pick one of its perches more often than not
+      const tree = perches.filter((el) => el.dataset.butterflyPerch?.startsWith('tree-'));
+      const pool = tree.length && Math.random() < 0.6 ? tree : perches;
+      return pool[Math.floor(Math.random() * pool.length)];
     };
 
     const setVisualState = (s, value) => {

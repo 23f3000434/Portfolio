@@ -144,7 +144,9 @@ export default function CustomCursor() {
     const handleMouseDown = (e) => {
       lastActivity = performance.now();
       stopChase();
-      if (canZap && e.button === 0) press = { x: e.clientX, y: e.clientY, t: performance.now() };
+      // no thunderbolt while rolling snow or while the snowman is armed
+      const busy = document.documentElement.classList.contains('snowman-armed') || e.target.closest?.('.snow-ground');
+      if (canZap && !busy && e.button === 0) press = { x: e.clientX, y: e.clientY, t: performance.now() };
     };
 
     // After a zap, swallow the click that follows so a link under the cursor doesn't open.
@@ -187,7 +189,7 @@ export default function CustomCursor() {
     };
 
     const update = (now) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
       const prevX = follower.x;
       const prevY = follower.y;

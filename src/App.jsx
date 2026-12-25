@@ -4,6 +4,7 @@ import VideoLoader from './components/VideoLoader';
 import CustomCursor from './components/CustomCursor';
 import ButterflyGarden from './components/ButterflyGarden';
 import FireflyField from './components/FireflyField';
+import TreePanel from './components/TreePanel';
 import { useTheme } from './theme';
 import { ProjectHoverProvider } from './components/ProjectHoverStory';
 import HomePage from './pages/HomePage';
@@ -112,6 +113,7 @@ export default function App() {
 
       {/* Main Page Layout */}
       <div className="site-canvas">
+        <TreePanel />
         <div className="main-content-column">
           <Navbar
             currentPath={currentPath}
