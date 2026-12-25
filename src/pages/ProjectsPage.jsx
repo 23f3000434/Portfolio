@@ -1,5 +1,5 @@
 import React from 'react';
-import TopographyCanvas from '../components/TopographyCanvas';
+import CommitTerrain from '../components/CommitTerrain';
 import TiltedProjectScreen from '../components/TiltedProjectScreen';
 import Footer from '../components/Footer';
 import { Link } from '../components/ui';
@@ -113,8 +113,8 @@ function ProjectCard({ project, index, onNavigate }) {
 export default function ProjectsPage({ onNavigate }) {
   return (
     <main style={{ width: '100%', maxWidth: '64rem', marginTop: '1rem', position: 'relative', zIndex: 10 }}>
-      {/* Background topography lines */}
-      <TopographyCanvas />
+      {/* Background: contour map of the last year of GitHub contributions */}
+      <CommitTerrain />
 
       <header style={{ marginBottom: '2.5rem', maxWidth: '44rem' }}>
         <h1 data-butterfly-perch="projects-title" className="page-title" style={{ marginBottom: '0.5rem' }}>
