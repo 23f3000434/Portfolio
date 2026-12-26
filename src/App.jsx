@@ -5,6 +5,7 @@ import CustomCursor from './components/CustomCursor';
 import ButterflyGarden from './components/ButterflyGarden';
 import FireflyField from './components/FireflyField';
 import TreePanel from './components/TreePanel';
+import LofiKeys from './components/LofiKeys';
 import { useTheme } from './theme';
 import { ProjectHoverProvider } from './components/ProjectHoverStory';
 import HomePage from './pages/HomePage';
@@ -35,9 +36,6 @@ function renderRoute(path, navigate) {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname || '/');
-  // Starts false: browsers usually block autoplay until a gesture, and the
-  // audio element's 'play' event (wired up in Navbar) flips this on when it really plays.
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const theme = useTheme();
 
   useEffect(() => {
@@ -46,42 +44,6 @@ export default function App() {
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  // Autoplay background lofi music by default
-  useEffect(() => {
-    const audio = document.getElementById('bg-lofi-audio');
-    if (!audio) return;
-    audio.volume = 0.35;
-
-    const startAudio = () => {
-      audio.play()
-        .then(() => {
-          setSoundEnabled(true);
-        })
-        .catch(() => {
-          // If browser policy delays unprompted autoplay, start seamlessly on first user interaction
-          const resumeOnGesture = () => {
-            audio.play().then(() => setSoundEnabled(true)).catch(() => {});
-            window.removeEventListener('click', resumeOnGesture);
-            window.removeEventListener('keydown', resumeOnGesture);
-            window.removeEventListener('touchstart', resumeOnGesture);
-          };
-          window.addEventListener('click', resumeOnGesture, { once: true });
-          window.addEventListener('keydown', resumeOnGesture, { once: true });
-          window.addEventListener('touchstart', resumeOnGesture, { once: true });
-        });
-    };
-
-    startAudio();
-
-    const handleSiteReady = () => {
-      if (audio.paused) {
-        startAudio();
-      }
-    };
-    window.addEventListener('site-ready', handleSiteReady);
-    return () => window.removeEventListener('site-ready', handleSiteReady);
   }, []);
 
   // Stable across renders, so listeners that depend on it (e.g. Navbar shortcuts) aren't re-bound.
@@ -103,13 +65,14 @@ export default function App() {
       {/* Butterflies by day, fireflies by night */}
       {theme === 'night' ? <FireflyField /> : <ButterflyGarden />}
 
-      {/* Persistent Background Lofi Audio Player (Ninja Hattori Soothing Melody) */}
+      {/* Lofi track: plays only while a number key 1–9 is held (see LofiKeys) */}
       <audio
         id="bg-lofi-audio"
         src="/audio/ninja-hattori-lofi.mp3"
         loop
         preload="none"
       />
+      <LofiKeys />
 
       {/* Main Page Layout */}
       <div className="site-canvas">
@@ -118,8 +81,6 @@ export default function App() {
           <Navbar
             currentPath={currentPath}
             onNavigate={navigate}
-            soundEnabled={soundEnabled}
-            setSoundEnabled={setSoundEnabled}
           />
           {renderRoute(currentPath, navigate)}
         </div>

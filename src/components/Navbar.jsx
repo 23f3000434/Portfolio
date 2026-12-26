@@ -13,20 +13,6 @@ const NAV_ITEMS = [
   { key: 'k', label: 'hobbies', path: '/hobbies', isActive: (p) => p.startsWith('/hobbies') },
 ];
 
-// Play/pause the background lofi track. The 'play'/'pause' listeners below keep the
-// button state in sync, so this needs nothing from React and can't go stale.
-function toggleSound() {
-  const audio = document.getElementById('bg-lofi-audio');
-  if (!audio) return;
-
-  if (audio.paused) {
-    audio.volume = 0.35;
-    audio.play().catch((err) => console.warn('Audio play error:', err));
-  } else {
-    audio.pause();
-  }
-}
-
 const openResume = () => window.open(RESUME_URL, '_blank');
 
 function ThemeToggle() {
@@ -106,22 +92,7 @@ function CursorMenu() {
   );
 }
 
-export default function Navbar({ currentPath, onNavigate, soundEnabled, setSoundEnabled }) {
-  // Keep the button in sync with the audio element, whoever starts or stops it.
-  useEffect(() => {
-    const audio = document.getElementById('bg-lofi-audio');
-    if (!audio) return;
-
-    const onPlay = () => setSoundEnabled(true);
-    const onPause = () => setSoundEnabled(false);
-    audio.addEventListener('play', onPlay);
-    audio.addEventListener('pause', onPause);
-    return () => {
-      audio.removeEventListener('play', onPlay);
-      audio.removeEventListener('pause', onPause);
-    };
-  }, [setSoundEnabled]);
-
+export default function Navbar({ currentPath, onNavigate }) {
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -141,7 +112,6 @@ export default function Navbar({ currentPath, onNavigate, soundEnabled, setSound
       const key = e.key.toLowerCase();
       const item = NAV_ITEMS.find((n) => n.key === key);
       if (item) onNavigate(item.path);
-      else if (key === 'm') toggleSound();
       else if (key === 'r') openResume();
       else if (key === 'n') toggleTheme(document.getElementById('theme-toggle'));
     };
@@ -180,26 +150,6 @@ export default function Navbar({ currentPath, onNavigate, soundEnabled, setSound
       <div className="nav-utilities">
         <ThemeToggle />
         <CursorMenu />
-
-        <button
-          type="button"
-          onClick={toggleSound}
-          className={`sound-toggle-btn ${soundEnabled ? 'sound-on' : ''}`}
-          title={soundEnabled ? 'Mute lofi music [m]' : 'Play lofi music [m]'}
-          aria-label={soundEnabled ? 'Mute lofi music' : 'Play lofi music'}
-          style={{ gap: '5px' }}
-        >
-          {soundEnabled ? (
-            <span className="visualizer" aria-hidden="true">
-              <span className="visualizer-bar" />
-              <span className="visualizer-bar" />
-              <span className="visualizer-bar" />
-            </span>
-          ) : (
-            <span className="sound-off-dot" />
-          )}
-          <span className="utility-label">{soundEnabled ? 'lofi on' : 'lofi off'}</span>
-        </button>
       </div>
     </nav>
   );

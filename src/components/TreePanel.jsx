@@ -256,6 +256,9 @@ export default function TreePanel() {
           </button>
         ))}
       </div>
+      <p className="tree-hint">
+        hold <kbd>1</kbd>–<kbd>9</kbd> and he plays
+      </p>
     </aside>
   );
 }

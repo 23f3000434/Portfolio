@@ -148,7 +148,6 @@ button {
   100% { background-position-x: calc(-4 * var(--butterfly-width, 42px)); }
 }
 
-
 @keyframes flow-token-in {
   0% {
     opacity: 0;
@@ -170,33 +169,6 @@ button {
     transform: translateY(-0.18em);
   }
 }
-
-@keyframes visualizer-bounce {
-  0%, 100% {
-    height: 4px;
-  }
-  50% {
-    height: 12px;
-  }
-}
-
-.visualizer {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 1.5px;
-  height: 12px;
-}
-
-.visualizer-bar {
-  width: 2px;
-  height: 8px;
-  background-color: #059669;
-  border-radius: 1px;
-  animation: visualizer-bounce 0.8s ease-in-out infinite;
-}
-
-.visualizer-bar:nth-child(2) { animation-delay: 0.2s; }
-.visualizer-bar:nth-child(3) { animation-delay: 0.4s; }
 
 /* ==========================================================================
    Butterflies
@@ -414,13 +386,6 @@ button {
 .utility-label {
   font-size: 11px;
   font-family: var(--font-mono);
-}
-
-.sound-off-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--ink-7);
 }
 
 .cursor-menu {
@@ -1398,7 +1363,7 @@ html.is-charging * {
 }
 
 /* ==========================================================================
-   The flute player under the tree, and the playable bansuri (Hobbies page)
+   The flute player under the tree (hold 1–9 to make him play)
    ========================================================================== */
 .tree-art__scene {
   position: absolute;
@@ -1418,253 +1383,6 @@ html.is-charging * {
   color: var(--ink-6);
 }
 
-.bansuri-spacer {
-  height: 150px;
-}
-
-.bansuri-dock {
-  position: fixed;
-  z-index: 60;
-  bottom: 14px;
-  left: calc(var(--tree-w) + (100vw - var(--tree-w)) / 2);
-  transform: translateX(-50%);
-  width: min(46rem, calc(100vw - var(--tree-w) - 2rem));
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas:
-    "head flute controls"
-    "legend legend legend";
-  align-items: center;
-  gap: 0.35rem 0.9rem;
-  padding: 0.6rem 0.85rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(20, 20, 30, 0.12);
-  font-family: var(--font-mono);
-  user-select: none;
-  -webkit-user-select: none;
-  transition: box-shadow 200ms ease, border-color 200ms ease;
-}
-
-.bansuri-dock.is-held {
-  border-color: rgba(201, 152, 77, 0.65);
-  box-shadow: 0 10px 34px rgba(201, 152, 77, 0.25);
-}
-
-.bansuri-dock__head {
-  grid-area: head;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 8.5rem;
-  max-width: 10rem;
-}
-
-.bansuri-dock__title {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-2);
-}
-
-.bansuri-dock__status {
-  font-size: 10px;
-  line-height: 1.35;
-  color: var(--ink-6);
-}
-
-.bansuri-flute {
-  grid-area: flute;
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  height: 56px;
-  padding: 0 14px 0 40px;
-  border-radius: 28px;
-  background:
-    linear-gradient(90deg, transparent 0 22px, #8e2f3b 22px 26px, transparent 26px 29px, #8e2f3b 29px 32px, transparent 32px),
-    linear-gradient(270deg, transparent 0 6px, #8e2f3b 6px 10px, transparent 10px),
-    linear-gradient(180deg, #efd7a2 0%, #dcb877 40%, #c89c5b 78%, #b38646 100%);
-  box-shadow: inset 0 -3px 6px rgba(90, 60, 20, 0.25), inset 0 2px 3px rgba(255, 250, 230, 0.6), 0 2px 6px rgba(60, 40, 10, 0.18);
-  cursor: pointer;
-  touch-action: none;
-}
-
-:root[data-theme="night"] .bansuri-flute {
-  filter: brightness(0.82) saturate(0.85);
-}
-
-.bansuri-flute__blow {
-  position: absolute;
-  left: 9px;
-  top: 50%;
-  width: 11px;
-  height: 9px;
-  margin-top: -4.5px;
-  border-radius: 50%;
-  background: #3d2a14;
-  box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.5);
-}
-
-.bansuri-hole {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 0 3px;
-}
-
-.bansuri-hole__key {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1;
-  color: rgba(70, 45, 15, 0.75);
-}
-
-.bansuri-hole__pit {
-  width: 17px;
-  height: 15px;
-  border-radius: 50%;
-  background: #3d2a14;
-  box-shadow: inset 0 3px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 245, 220, 0.6);
-  transition: background-color 90ms ease, box-shadow 90ms ease, transform 90ms ease;
-}
-
-.bansuri-hole__name {
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  color: #5b3a14;
-}
-
-.bansuri-hole.is-on .bansuri-hole__pit {
-  background: #ffd76a;
-  box-shadow: 0 0 0 3px rgba(255, 215, 106, 0.35), 0 0 14px 4px rgba(255, 200, 80, 0.55);
-  transform: scale(1.12);
-}
-
-/* octave dots, as in sargam notation: one above for high, one below for low */
-.bansuri-hole.is-high .bansuri-hole__name::before,
-.bansuri-hole.is-low .bansuri-hole__name::after {
-  content: "";
-  display: block;
-  width: 3px;
-  height: 3px;
-  margin: 1px auto;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.bansuri-hole.is-high .bansuri-hole__name::before {
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  margin-left: -1.5px;
-}
-
-.bansuri-pop {
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-3);
-  pointer-events: none;
-  animation: bansuri-pop 900ms ease-out forwards;
-}
-
-@keyframes bansuri-pop {
-  from { opacity: 0.95; transform: translate(-50%, 6px) scale(0.9); }
-  to { opacity: 0; transform: translate(-50%, -26px) scale(1.15); }
-}
-
-.bansuri-dock__controls {
-  grid-area: controls;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.3rem;
-}
-
-.bansuri-octave {
-  display: flex;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.bansuri-octave button {
-  flex: 1;
-  padding: 0.15rem 0.45rem;
-  font-size: 10px;
-  color: var(--ink-6);
-}
-
-.bansuri-octave button.is-active {
-  color: var(--ink-2);
-  background: var(--surface);
-}
-
-.bansuri-btn {
-  white-space: nowrap;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 10px;
-  color: var(--ink-3);
-  background: var(--surface);
-  transition: border-color 150ms ease, color 150ms ease;
-}
-
-.bansuri-btn:hover {
-  color: var(--ink);
-  border-color: var(--line-2);
-}
-
-.bansuri-dock__legend {
-  grid-area: legend;
-  font-size: 9.5px;
-  color: var(--ink-6);
-  text-align: center;
-}
-
-.bansuri-dock__legend kbd {
-  font-family: var(--font-mono);
-  padding: 0 3px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  color: var(--ink-4);
-}
-
-@media (max-width: 760px) {
-  .bansuri-dock {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "head controls"
-      "flute flute";
-    width: calc(100vw - 1rem);
-    bottom: 8px;
-  }
-
-  .bansuri-dock__controls {
-    flex-direction: row;
-  }
-
-  .bansuri-dock__legend,
-  .bansuri-hole__key {
-    display: none;
-  }
-
-  .bansuri-flute {
-    padding-left: 34px;
-  }
-}
-
 /* phones: the navbar wraps instead of pushing the page wider than the screen */
 @media (max-width: 640px) {
   .site-nav {
@@ -1681,5 +1399,531 @@ html.is-charging * {
   .nav-link__key,
   .site-nav .utility-label {
     display: none; /* no keyboard shortcuts on a phone; the buttons keep their icons */
+  }
+}
+
+/* ==========================================================================
+   Hint under the tree
+   ========================================================================== */
+.tree-hint {
+  margin: -0.45rem 0 0.9rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-6);
+}
+
+.tree-hint kbd,
+.bansuri-hint kbd {
+  display: inline-block;
+  min-width: 1.35em;
+  padding: 0 0.25em;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.15));
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tree-hint {
+    display: none; /* no number keys to hold on a phone */
+  }
+}
+
+/* ==========================================================================
+   Books: an old library bookcase with cobwebs
+   ========================================================================== */
+.library {
+  --wood-hi: #5a3a22;
+  --wood: #3e2716;
+  --wood-lo: #24160c;
+  --gilt: #d9b86a;
+  --web: rgba(236, 230, 216, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  contain: inline-size; /* the row of spines must never make the page wider (phones zoom out) */
+}
+
+.bookcase {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 14px 0;
+  border-radius: 6px 6px 3px 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, var(--wood-hi), var(--wood) 30%, var(--wood-lo));
+  box-shadow:
+    0 18px 28px -16px rgba(30, 18, 8, 0.6),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+/* dim light from the left, and the candle's warm pool */
+.bookcase__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(160px 120px at 74% 30%, rgba(255, 196, 110, 0.16), transparent 70%),
+    linear-gradient(90deg, rgba(255, 236, 200, 0.06), transparent 40%, rgba(0, 0, 0, 0.18));
+}
+
+:root[data-theme='night'] .bookcase__glow {
+  background:
+    radial-gradient(240px 170px at 74% 30%, rgba(255, 180, 90, 0.26), transparent 72%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 45%, rgba(0, 0, 0, 0.35));
+}
+
+.shelf {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 18px 14px 0;
+  overflow-x: auto; /* on a narrow screen the row scrolls sideways */
+  overflow-y: hidden;
+  scrollbar-width: none;
+  /* the back of the case: dark vertical planks */
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 64px),
+    linear-gradient(180deg, #160d07, #20130a 60%, #1a0f08);
+  box-shadow: inset 0 10px 18px rgba(0, 0, 0, 0.55);
+}
+
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.shelf--top {
+  height: 150px;
+}
+
+.shelf--main {
+  height: 196px;
+  margin-top: 16px;
+}
+
+/* the plank each row stands on */
+.shelf::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: -16px;
+  height: 16px;
+  background: linear-gradient(180deg, #6a4527 0, #4e321c 3px, #3a2414 60%, #2a190d);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.shelf--main::after {
+  bottom: -14px;
+  height: 14px;
+}
+
+.spine {
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  border-radius: 3px 3px 1px 1px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0, rgba(255, 255, 255, 0.14) 16%, rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, 0.16) 74%, rgba(0, 0, 0, 0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 5px),
+    var(--spine);
+  /* dust settled on the top edge */
+  box-shadow:
+    inset 0 3px 0 rgba(214, 204, 184, 0.3),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+    2px 0 3px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% 100%;
+}
+
+/* gilt bands near the head and the foot */
+.spine::before,
+.spine::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 5px;
+  border-top: 1.5px solid var(--gilt);
+  border-bottom: 1.5px solid var(--gilt);
+  opacity: 0.75;
+}
+
+.spine::before {
+  top: 9%;
+}
+
+.spine::after {
+  bottom: 8%;
+}
+
+.spine--filler::before,
+.spine--filler::after {
+  opacity: 0.28;
+}
+
+.spine.is-worn {
+  filter: saturate(0.6) brightness(0.92);
+  background-blend-mode: normal, normal, luminosity;
+}
+
+.spine.is-leaning {
+  transform: rotate(-7deg);
+  margin: 0 6px 0 4px;
+}
+
+.spine--book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.4, 1), filter 0.2s;
+}
+
+.spine--book:hover {
+  transform: translateY(-6px);
+}
+
+.spine--book.is-out {
+  transform: translateY(-15px) rotate(-1.5deg);
+  filter: brightness(1.12);
+  box-shadow:
+    inset 0 3px 0 rgba(214, 204, 184, 0.18),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 10px 14px rgba(0, 0, 0, 0.45);
+}
+
+.spine--book:focus-visible {
+  outline: 2px solid var(--gilt);
+  outline-offset: 2px;
+}
+
+.spine__title {
+  writing-mode: vertical-rl;
+  max-height: 76%; /* long titles wrap into a second line down the spine */
+  padding: 0 3px;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 10.5px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--gilt);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* a ribbon bookmark hanging out of the book still being read */
+.spine__ribbon {
+  position: absolute;
+  top: -9px;
+  right: 9px;
+  width: 5px;
+  height: 22px;
+  background: #b3261e;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+/* three old books lying flat, a candle on top */
+.book-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 6px;
+}
+
+.book-stack__book {
+  display: block;
+  height: 13px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.35)),
+    var(--spine);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 6px 0 0 rgba(214, 204, 184, 0.12);
+}
+
+.candle {
+  position: relative;
+  width: 14px;
+  height: 34px;
+  margin-bottom: 0;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #cdbd98, #efe3c4 40%, #b8a681);
+}
+
+/* a wax drip */
+.candle::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 4px;
+  height: 11px;
+  border-radius: 0 0 3px 3px;
+  background: #efe3c4;
+}
+
+.candle__flame {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 9px;
+  height: 17px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 72%, #fff6d0 0, #ffd56b 30%, #ff9a2e 62%, rgba(255, 120, 30, 0) 75%);
+  box-shadow: 0 0 18px 6px rgba(255, 170, 60, 0.32);
+  transform-origin: 50% 100%;
+  animation: candle-flicker 2.6s ease-in-out infinite;
+}
+
+@keyframes candle-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  22% { transform: scale(0.94, 1.06) rotate(-2deg); }
+  48% { transform: scale(1.04, 0.95) rotate(1.5deg); }
+  71% { transform: scale(0.97, 1.04) rotate(-1deg); }
+}
+
+.cobweb {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--web);
+  stroke-width: 0.7;
+}
+
+.cobweb--tl {
+  top: 14px;
+  left: 14px;
+  width: 92px;
+  height: 92px;
+}
+
+.cobweb--tr {
+  top: 14px;
+  right: 14px;
+  width: 70px;
+  height: 70px;
+  transform: scaleX(-1);
+}
+
+.cobweb--br {
+  right: 0;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  transform: scale(-1, -1);
+}
+
+/* a spider on its thread, bobbing; it lets itself further down when you hover the case */
+.spider {
+  position: absolute;
+  top: 14px;
+  left: 63%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.spider__thread {
+  display: block;
+  width: 1px;
+  height: 46px;
+  background: var(--web);
+  transition: height 2.4s cubic-bezier(0.45, 0, 0.3, 1);
+  animation: spider-bob 5s ease-in-out infinite;
+}
+
+.bookcase:hover .spider__thread {
+  height: 96px;
+}
+
+.spider__body {
+  width: 22px;
+  height: 17px;
+  margin-top: -3px;
+  fill: #120b07;
+}
+
+.spider__legs {
+  fill: none;
+  stroke: #120b07;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transform-origin: 50% 55%;
+  animation: spider-legs 1.8s ease-in-out infinite;
+}
+
+.spider__eye {
+  fill: #d23a2a;
+}
+
+@keyframes spider-bob {
+  0%, 100% { transform: scaleY(1); transform-origin: top; }
+  50% { transform: scaleY(1.08); transform-origin: top; }
+}
+
+@keyframes spider-legs {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.9); }
+}
+
+/* dust drifting in the light */
+.dust-mote {
+  position: absolute;
+  top: 40%;
+  z-index: 4;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 236, 200, 0.55);
+  pointer-events: none;
+  animation: dust-drift 11s linear infinite;
+}
+
+@keyframes dust-drift {
+  0% { transform: translate(0, 40px); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.6; }
+  100% { transform: translate(26px, -120px); opacity: 0; }
+}
+
+/* the catalogue card of the book pulled out */
+.catalogue-card {
+  position: relative;
+  display: flex;
+  gap: 1.1rem;
+  padding: 1.15rem 1.2rem 1.4rem;
+  border-radius: 3px;
+  color: #3a2c1c;
+  background:
+    linear-gradient(180deg, transparent 0 2.1rem, rgba(179, 38, 30, 0.55) 2.1rem 2.2rem, transparent 2.2rem),
+    repeating-linear-gradient(180deg, transparent 0 1.35rem, rgba(70, 100, 150, 0.16) 1.35rem 1.42rem),
+    linear-gradient(180deg, #f4ead2, #ecdfc1);
+  box-shadow: 0 8px 18px -8px rgba(60, 40, 20, 0.45), inset 0 0 30px rgba(140, 100, 50, 0.12);
+  animation: card-slide 0.35s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+/* the punched hole at the foot of a catalogue card */
+.catalogue-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0.45rem;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme='night'] .catalogue-card {
+  filter: brightness(0.8) sepia(0.15);
+}
+
+@keyframes card-slide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.catalogue-card__cover {
+  flex: none;
+  width: 76px;
+  height: 114px;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: sepia(0.25) contrast(0.95);
+  box-shadow: 0 3px 8px rgba(40, 25, 10, 0.3);
+  transform: rotate(-2deg);
+}
+
+.catalogue-card__body {
+  min-width: 0;
+  font-family: 'American Typewriter', 'Courier New', var(--font-mono);
+}
+
+.catalogue-card__no {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: #7a6448;
+}
+
+.catalogue-card__title {
+  margin-top: 0.55rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #2a1f14;
+}
+
+.catalogue-card__author {
+  font-size: 0.78rem;
+  color: #6a5640;
+}
+
+.catalogue-card__thought {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #3e3122;
+}
+
+/* a rubber stamp on the card */
+.catalogue-card__stamp {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  padding: 0.12rem 0.45rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(42, 74, 138, 0.78);
+  transform: rotate(-7deg);
+  mix-blend-mode: multiply;
+}
+
+.catalogue-card__stamp.is-reading {
+  color: rgba(179, 38, 30, 0.82);
+}
+
+@media (max-width: 640px) {
+  .shelf--top .spine:nth-child(n + 5),
+  .spine--extra {
+    display: none;
+  }
+
+  .catalogue-card {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candle__flame,
+  .spider__thread,
+  .spider__legs,
+  .dust-mote,
+  .catalogue-card {
+    animation: none;
+  }
+
+  .spider__thread {
+    transition: none;
   }
 }
